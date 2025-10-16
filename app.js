@@ -105,3 +105,59 @@ console.log( x + 'を' + y + 'で割った余りは' + remainder(x,y) + 'です�
 // 今回のような関数の内側で宣言した変数はローカル変数と言います。
 // 反対に関数の外側で定義した変数はどこからでも参照可能で、グローバル変数と言います。
 
+// 応用編----------------------------------------------------------------
+
+// Q1 標準組み込みオブジェクト
+let int = Math.floor(Math.random() * 10); 
+console.log(int);
+
+// Q2 コールバック関数
+function greeting(callback){
+  setTimeout(() => {
+    let data = 'Hello World!';
+    callback(data);
+  }, 3000);
+}
+
+greeting(function(data){
+  console.log(data);
+});
+
+// Q3 if
+function getInt(){
+
+  let num = 9;
+
+  if (num > 0){
+    console.log('num is greater than 0');
+  }else if (num < 0){
+    console.log('num is less than 0');
+  }else{
+    console.log('num is 0');
+  }
+}
+ getInt();
+
+// Q4 for
+let numbers = [];
+for (i=0; i<=99; i++){
+  numbers.push(i);
+}
+
+console.log(numbers);
+
+// Q5 for × if
+let mixed = [4, '2', 5, '8', '9', 0, 1];
+
+for(let i = 0; i < mixed.length; i++){
+  if(!Number.isInteger(mixed[i])){
+    console.log('not number');
+  }else if (mixed[i] % 2 === 0){
+    console.log('even');
+  }
+  else{
+    console.log('odd');
+  }
+};
+
+
