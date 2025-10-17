@@ -8,7 +8,8 @@ console.log('私のニックネームは' + nickname + 'です。年齢は' + ag
 
 // Q2 配列
 let languages = ["JavaScript", "PHP", "Ruby", "Python", "go"];
-console.log('私の好きな言語は' + languages[0] + 'です。次は' + languages[3] + 'を勉強してみたいです。');
+console.log(`私の好きな言語は ${languages[0]} です。次は ${languages[3]} を勉強してみたいです。`);
+// console.log('私の好きな言語は' + languages[0] + 'です。次は' + languages[3] + 'を勉強してみたいです。');
 
 // Q3 オブジェクト
 let user = {
@@ -49,10 +50,10 @@ function sayHello() {
 }
 sayHello();
 
-sayHello = function () {
+let sayWorld = function () {
   console.log('World');
 }
-sayHello();
+sayWorld();
 
 // Q7 メソッド
 // let user = {
@@ -113,16 +114,9 @@ let int = Math.floor(Math.random() * 10);
 console.log(int);
 
 // Q2 コールバック関数
-function greeting(callback) {
-  setTimeout(() => {
-    let data = 'Hello World!';
-    callback(data);
-  }, 3000);
-}
-
-greeting(function (data) {
-  console.log(data);
-});
+setTimeout(() => {
+  console.log("Hello World!");
+}, 3000);
 
 // Q3 if
 function getInt(num) {
@@ -148,15 +142,18 @@ for (i = 0; i <= 99; i++) {
 console.log(numbers);
 
 // Q5 for × if
-let mixed = [4, '2', 5, '8', '9', 0, 1];
+let mixed = [4, '2', 5, '8', '9', 0, 1.5];
 
 for (let i = 0; i < mixed.length; i++) {
-  if (!Number.isInteger(mixed[i])) {
+
+  if (typeof mixed[i] !== 'number') {
     console.log('not number');
+  } else if (!Number.isInteger(mixed[i])) {
+    console.log('decimal');
   } else if (mixed[i] % 2 === 0) {
     console.log('even');
-  }
-  else {
+  } else {
     console.log('odd');
   }
-};
+}
+
