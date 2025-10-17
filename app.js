@@ -40,7 +40,8 @@ let playerList = [
 console.log(playerList[1].favorites[1]);
 
 // Q5 四則演算
-console.log((playerList[1].age + playerList[2].age + playerList[0].age) / 3);
+let totalAge = playerList.reduce((sum, player) => sum + player.age, 0) / playerList.length;
+console.log(totalAge);
 
 // Q6 関数
 function sayHello() {
@@ -67,36 +68,36 @@ user.sayHello = function () { console.log('Hello'); };
 user.sayHello();
 
 // Q8 引数
-let calc = {
-  add: function (x, y) {
-    console.log(x + y);
-  },
-  subtract: function (x, y) {
-    console.log(x - y);
-  },
-  multiply: function (x, y) {
-    console.log(x * y);
-  },
-  divide: function (x, y) {
-    console.log(x / y);
-  }
+let calc = {};
+
+calc.add = function (x, y) {
+  console.log(x + y);
+};
+calc.subtract = function (x, y) {
+  console.log(x - y);
+};
+calc.multiply = function (x, y) {
+  console.log(x * y);
+};
+calc.divide = function (x, y) {
+  console.log(x / y);
 };
 
-calc.add(3,4);
-calc.subtract(20,10);
-calc.multiply(7,7);
-calc.divide(10,2);
+calc.add(3, 4);
+calc.subtract(20, 10);
+calc.multiply(7, 7);
+calc.divide(10, 2);
 
 // Q9 返り値
-function remainder(x,y){
-  let num =  x % y;
+function remainder(x, y) {
+  let num = x % y;
   return num
 }
 
 let x = 5;
 let y = 3;
 
-console.log( x + 'を' + y + 'で割った余りは' + remainder(x,y) + 'です。');
+console.log(x + 'を' + y + 'で割った余りは' + remainder(x, y) + 'です。');
 
 // Q10 スコープ
 
@@ -108,39 +109,39 @@ console.log( x + 'を' + y + 'で割った余りは' + remainder(x,y) + 'です�
 // 応用編----------------------------------------------------------------
 
 // Q1 標準組み込みオブジェクト
-let int = Math.floor(Math.random() * 10); 
+let int = Math.floor(Math.random() * 10);
 console.log(int);
 
 // Q2 コールバック関数
-function greeting(callback){
+function greeting(callback) {
   setTimeout(() => {
     let data = 'Hello World!';
     callback(data);
   }, 3000);
 }
 
-greeting(function(data){
+greeting(function (data) {
   console.log(data);
 });
 
 // Q3 if
-function getInt(){
+function getInt(num) {
 
-  let num = 9;
-
-  if (num > 0){
+  if (num > 0) {
     console.log('num is greater than 0');
-  }else if (num < 0){
+  } else if (num < 0) {
     console.log('num is less than 0');
-  }else{
+  } else {
     console.log('num is 0');
   }
 }
- getInt();
+getInt(10);
+getInt(-5);
+getInt(0);
 
 // Q4 for
 let numbers = [];
-for (i=0; i<=99; i++){
+for (i = 0; i <= 99; i++) {
   numbers.push(i);
 }
 
@@ -149,15 +150,13 @@ console.log(numbers);
 // Q5 for × if
 let mixed = [4, '2', 5, '8', '9', 0, 1];
 
-for(let i = 0; i < mixed.length; i++){
-  if(!Number.isInteger(mixed[i])){
+for (let i = 0; i < mixed.length; i++) {
+  if (!Number.isInteger(mixed[i])) {
     console.log('not number');
-  }else if (mixed[i] % 2 === 0){
+  } else if (mixed[i] % 2 === 0) {
     console.log('even');
   }
-  else{
+  else {
     console.log('odd');
   }
 };
-
-
